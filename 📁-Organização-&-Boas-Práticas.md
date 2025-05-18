@@ -145,12 +145,12 @@ let resistance: number = 10;
 ## 🧪 Evite `any` no TypeScript
 O tipo `any` recebe QUALQUER valor, o que pode causar erros se uma string entrar em uma operação matemática ou algo como `{"name": "fulano"}` for recebido na variável que vai salvar o nome do usuário por um erro na sanitização dos dados, as vezes bugs e erros podem ser evitados apenas com boas praticas.
 
-### ❌
+### ❌ Código com tipo Qualquer
 ```ts
 function processarDados(dados: any) { ... }
 ```
 
-### ✅
+### ✅ Código tipado
 ```ts
 type Usuario = {
   nome: string;
@@ -159,6 +159,7 @@ type Usuario = {
 
 function processarDados(usuario: Usuario) { ... }
 ```
+> Esse código jamais aceitará um objeto ou número no `nome` ou um NaN (not a number) em `idade`
 
 > [!TIP]
 > NOTA: Tipos devem começar com letra maiuscula
