@@ -202,7 +202,7 @@ export const CORES = {
 
 ---
 
-## 🧮 9. Separe lógica de cálculo do componente
+## 🧮 Separe lógica de cálculo do componente
 
 - ❌ Colocar toda a lógica no mesmo arquivo da tela
 - ✅ Colocar funções em `/utils/`, como:
@@ -216,7 +216,7 @@ export function calcularCorrente(resistencia: number, tensao: number) {
 
 ---
 
-## 🔍 10. Comente o necessário
+## 🔍 Comente o necessário
 
 - Evite comentar o óbvio
 - Use comentários para:
