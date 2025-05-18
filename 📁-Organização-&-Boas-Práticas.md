@@ -45,14 +45,14 @@ Utilizamos o **camelCase** (começa com minúscula e cada nova palavra começa c
 
 ```ts
 // Correto:
-let userName = "Carlos";
+let userName = "Yuri";
 const maxVoltage = 5;
 function calculateResistance(voltage, current) {
   return voltage / current;
 }
 
 // Errado:
-let User_name = "Carlos";
+let User_name = "Yuri";
 const Max_voltage = 5;
 function Calculate_resistance(V, I) { return V/I; }
 ```
@@ -80,7 +80,7 @@ function fazerTudo() {
 
 
 > [!tip]
-> VEJA EXEMPLOS DE CÓDIGOS BEM ESTRUTURADOS [AQUI](./codigo-claro)
+> VEJA EXEMPLOS DE CÓDIGOS BEM ESTRUTURADOS [AQUI](https://github.com/YuriXbr/eletronica-app/wiki/%F0%9F%A7%BC-Como-Escrever-Fun%C3%A7%C3%B5es-Claras)
 
 
 ## 📦 Organização de arquivos
