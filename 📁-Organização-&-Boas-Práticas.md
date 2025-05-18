@@ -16,8 +16,8 @@
 - Crie funções auxiliares em `/utils`
 
 # 🧱 Padrões
----
-# 📝 Padrão de mensagens de commit
+
+## 📝 Padrão de mensagens de commit
 Use o seguinte formato:
 
 `<tipo>: descrição curta`
@@ -42,6 +42,10 @@ Para manter o código limpo, organizado e fácil de entender por qualquer desenv
 ## 📝 Nomes de variáveis e funções
 
 Utilizamos o **camelCase** (começa com minúscula e cada nova palavra começa com letra maiúscula), por exemplo:
+- ❌ `btn1`, `dataX`, `xpto`
+- ✅ `botaoLogin`, `dadosDoUsuario`, `nomeDoCurso`
+
+> Use nomes descritivos. Um bom nome elimina a necessidade de comentários.
 
 ```ts
 // Correto:
@@ -82,6 +86,28 @@ function fazerTudo() {
 > [!tip]
 > VEJA EXEMPLOS DE CÓDIGOS BEM ESTRUTURADOS [AQUI](https://github.com/YuriXbr/eletronica-app/wiki/%F0%9F%A7%BC-Como-Escrever-Fun%C3%A7%C3%B5es-Claras)
 
+## 🧩 Componentes reutilizáveis
+
+Evite repetir o mesmo botão várias vezes em arquivos diferentes.
+
+### ❌ Copiando e colando:
+```tsx
+<TouchableOpacity style={{ backgroundColor: "blue", padding: 10 }}>
+  <Text>Confirmar</Text>
+</TouchableOpacity>
+```
+
+### ✅ Criando um componente:
+```tsx
+// components/BotaoPrimario.tsx
+export function BotaoPrimario({ texto, aoPressionar }: { texto: string; aoPressionar: () => void }) {
+  return (
+    <TouchableOpacity style={estilos.botao} onPress={aoPressionar}>
+      <Text style={estilos.texto}>{texto}</Text>
+    </TouchableOpacity>
+  );
+}
+```
 
 ## 📦 Organização de arquivos
 * Cada tela ou componente pode ter sua própria pasta com:
@@ -105,7 +131,7 @@ Exemplo de estrutura:
 
 ---
 
-## ✨ Outras boas práticas
+# ✨ Outras boas práticas
 * Prefira const sempre que possível (para valores que não mudam).
 * Use let apenas quando for alterar o valor depois.
 * Evite var (forma antiga, pode causar bugs).
@@ -115,6 +141,88 @@ Exemplo de estrutura:
 const userName: string = "Ana";
 let resistance: number = 10;
 ```
+
+## 🧪 Evite `any` no TypeScript
+O tipo `any` recebe QUALQUER valor, o que pode causar erros se uma string entrar em uma operação matemática ou algo como `{"name": "fulano"}` for recebido na variável que vai salvar o nome do usuário por um erro na sanitização dos dados, as vezes bugs e erros podem ser evitados apenas com boas praticas.
+
+### ❌
+```ts
+function processarDados(dados: any) { ... }
+```
+
+### ✅
+```ts
+type Usuario = {
+  nome: string;
+  idade: number;
+};
+
+function processarDados(usuario: Usuario) { ... }
+```
+
+> [!TIP]
+> NOTA: Tipos devem começar com letra maiuscula
+
+---
+
+## ♻️ Use hooks personalizados para lógica compartilhada
+
+```ts
+// hooks/useAutenticacao.ts
+export function useAutenticacao() {
+  const login = async (email: string, senha: string) => { ... };
+  const logout = () => { ... };
+  return { login, logout };
+}
+```
+
+---
+
+## 🧼 Remova `console.log` ao finalizar testes
+
+Use `console.log()` só para debug, e remova antes de fazer commit.
+```ts
+if (__DEV__) console.log("Carregando dados...");
+```
+
+---
+
+## 📦 Evite hardcode (números, textos fixos)
+
+Use arquivos para guardar cores, strings e constantes.
+
+```ts
+// constants/cores.ts
+export const CORES = {
+  primaria: "#007bff",
+  erro: "#dc3545",
+};
+```
+
+---
+
+## 🧮 9. Separe lógica de cálculo do componente
+
+- ❌ Colocar toda a lógica no mesmo arquivo da tela
+- ✅ Colocar funções em `/utils/`, como:
+
+```ts
+// utils/calculos.ts
+export function calcularCorrente(resistencia: number, tensao: number) {
+  return tensao / resistencia;
+}
+```
+
+---
+
+## 🔍 10. Comente o necessário
+
+- Evite comentar o óbvio
+- Use comentários para:
+  - Explicar decisões difíceis
+  - Apontar algo incompleto: `// TODO: melhorar validação`
+
+---
 
 # 💡 Dicas finais
 * Comente apenas quando for realmente necessário explicar algo complexo.
