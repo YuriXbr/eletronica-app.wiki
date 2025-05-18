@@ -35,8 +35,7 @@ git commit -m "feat: adicionar tela de calendário de provas"
 ```
 
 # 🧠 Padrões de Código e Boas Práticas
-
-## Para manter o código limpo, organizado e fácil de entender por qualquer desenvolvedor, adotamos os seguintes padrões:
+Para manter o código limpo, organizado e fácil de entender por qualquer desenvolvedor, adotamos os seguintes padrões:
 
 ---
 
