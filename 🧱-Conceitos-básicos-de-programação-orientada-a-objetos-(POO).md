@@ -31,6 +31,25 @@ const aluno = new Pessoa("João", 17);
 aluno.apresentar();
 ```
 
+Também pode ser uma "lista" de informações
+
+```ts
+const usuario = {
+  nome: "Lucas",
+  idade: 20,
+  email: "lucas@email.com",
+  estaAtivo: true,
+  interesses: ["eletrônica", "programação", "música"],
+  endereco: {
+    rua: "Rua das Flores",
+    numero: 123,
+    cidade: "São Paulo",
+    estado: "SP"
+  }
+};
+```
+
+
 ### 3. Encapsulamento
 Oculta detalhes internos de funcionamento da classe.
 
