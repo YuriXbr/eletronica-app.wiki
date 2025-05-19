@@ -1,4 +1,4 @@
-# 📘 ELETRONICA‐APP ‐ Wiki
+# 0. 📘 ELETRONICA‐APP ‐ Wiki
 
 Bem-vindo à Wiki oficial do **ELETRONICA‐APP** — um aplicativo educacional desenvolvido por alunos do curso técnico de eletrônica do IFSul. Este espaço foi criado para ajudar **futuros desenvolvedores**, mesmo com pouca experiência, a entender, contribuir e continuar o projeto de forma organizada e acessível.
 
