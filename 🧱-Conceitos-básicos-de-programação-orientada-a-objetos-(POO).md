@@ -49,6 +49,23 @@ const usuario = {
 };
 ```
 
+### 🧠 O que está acontecendo aqui?
+* **nome**, **idade**, **email** e **estaAtivo** são propriedades simples.
+* **interesses** é uma lista (array) com vários valores.
+* **endereco** é um *objeto dentro de outro objeto* (isso é chamado de objeto aninhado).
+
+### 📤 Como acessar informações do objeto:
+```ts
+console.log(usuario.nome); // "Lucas"
+console.log(usuario.endereco.cidade); // "São Paulo"
+console.log(usuario.interesses[1]); // "programação"
+```
+
+### 🛠️ Como modificar um valor:
+```ts
+usuario.estaAtivo = false;
+usuario.endereco.numero = 456;
+```
 
 ### 3. Encapsulamento
 Oculta detalhes internos de funcionamento da classe.
